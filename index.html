@@ -3,92 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TNPRIMEUM - Get Key</title>
+    <title>TNPRIMEUM - Key System</title>
     <style>
-        body {
-            background: linear-gradient(135deg, #4c1d95, #231315);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            height: 100vh;
+        * {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #2e1065 0%, #0f0715 100%);
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             color: #fff;
+            overflow: hidden;
         }
-        .card {
-            background: rgba(35, 19, 21, 0.85);
-            padding: 30px;
-            border-radius: 16px;
-            border: 2px solid #fb7185;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+
+        /* Hiệu ứng nền sáng công nghệ phía sau */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #f472b6, #a855f7);
+            filter: blur(120px);
+            opacity: 0.25;
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(25, 15, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(244, 114, 182, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(168, 85, 247, 0.15);
             text-align: center;
-            width: 340px;
+            width: 380px;
+            animation: fadeIn 0.6s ease-out;
         }
-        h2 {
-            color: #fb7185;
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-icon {
+            font-size: 45px;
             margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(244, 114, 182, 0.6);
         }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f472b6;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
         p {
             font-size: 13px;
-            color: #fef08a;
+            color: #d8b4fe;
             margin-bottom: 25px;
         }
-        .key-box {
-            background: #1a0b0d;
-            border: 1px dashed #fb7185;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #34d399;
-            margin-bottom: 20px;
-            word-break: break-all;
+
+        .key-box-wrapper {
+            background: rgba(15, 10, 20, 0.9);
+            border: 1px solid #a855f7;
+            border-radius: 12px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
         }
-        button {
-            background: #fb7185;
-            color: #231315;
+
+        #keyOutput {
+            background: transparent;
             border: none;
-            padding: 12px 20px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
+            color: #34d399;
             font-size: 14px;
-            transition: 0.2s;
+            font-weight: bold;
+            width: 75%;
+            outline: none;
+            letter-spacing: 1px;
         }
-        button:hover {
-            background: #f43f5e;
-            color: #fff;
+
+        .btn-copy {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-copy:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        .btn-copy:active {
+            transform: scale(0.95);
+        }
+
+        .status-msg {
+            font-size: 12px;
+            color: #34d399;
+            height: 18px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #9ca3af;
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h2>TNPRIMEUM KEY SYSTEM</h2>
-        <p>Bấm nút bên dưới để tạo key độc quyền của mày!</p>
-        
-        <div class="key-box" id="keyDisplay">TNPRIMEUM-XXXX-XXXX</div>
-        
-        <button onclick="generateKey()">TẠO & COPY KEY</button>
+    <div class="container">
+        <div class="logo-icon">🍬</div>
+        <h1>TNPRIMEUM KEY SYSTEM</h1>
+        <p>Hệ thống cấp mã kích hoạt tự động công nghệ cao</p>
+
+        <div class="key-box-wrapper">
+            <!-- Chỗ này code backend của mày sẽ tự sinh key và nhét vào ô value bên dưới -->
+            <input type="text" id="keyOutput" value="TNPRIMEUM-VIP-98234XYZ" readonly>
+            <button class="btn-copy" onclick="copyKey()">COPY</button>
+        </div>
+
+        <div id="status" class="status-msg"></div>
+
+        <div class="footer-note">
+            Copy key này dán vào Menu game để sử dụng!
+        </div>
     </div>
 
     <script>
-        function generateKey() {
-            // Tạo chuỗi ngẫu nhiên phía sau chữ TNPRIMEUM-
-            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-            let randomStr = "";
-            for (let i = 0; i < 12; i++) {
-                randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
+        function copyKey() {
+            var copyText = document.getElementById("keyOutput");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Cho mobile
+            navigator.clipboard.writeText(copyText.value);
+
+            var status = document.getElementById("status");
+            status.innerHTML = "✅ Đã copy key vào bộ nhớ tạm thành công!";
             
-            const finalKey = "TNPRIMEUM-" + randomStr;
-            document.getElementById("keyDisplay").innerText = finalKey;
-            
-            // Tự động copy vào bộ nhớ tạm
-            navigator.clipboard.writeText(finalKey).then(() => {
-                alert("Đã tạo và copy Key thành công: " + finalKey);
-            });
+            setTimeout(function() {
+                status.innerHTML = "";
+            }, 3000);
         }
     </script>
+
 </body>
 </html>
