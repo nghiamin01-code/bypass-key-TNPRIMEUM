@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPRIMEUM - Get Key</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #4c1d95, #231315);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        .card {
+            background: rgba(35, 19, 21, 0.85);
+            padding: 30px;
+            border-radius: 16px;
+            border: 2px solid #fb7185;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 340px;
+        }
+        h2 {
+            color: #fb7185;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 13px;
+            color: #fef08a;
+            margin-bottom: 25px;
+        }
+        .key-box {
+            background: #1a0b0d;
+            border: 1px dashed #fb7185;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #34d399;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+        button {
+            background: #fb7185;
+            color: #231315;
+            border: none;
+            padding: 12px 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #f43f5e;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>TNPRIMEUM KEY SYSTEM</h2>
+        <p>Bấm nút bên dưới để tạo key độc quyền của mày!</p>
+        
+        <div class="key-box" id="keyDisplay">TNPRIMEUM-XXXX-XXXX</div>
+        
+        <button onclick="generateKey()">TẠO & COPY KEY</button>
+    </div>
+
+    <script>
+        function generateKey() {
+            // Tạo chuỗi ngẫu nhiên phía sau chữ TNPRIMEUM-
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let randomStr = "";
+            for (let i = 0; i < 12; i++) {
+                randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            const finalKey = "TNPRIMEUM-" + randomStr;
+            document.getElementById("keyDisplay").innerText = finalKey;
+            
+            // Tự động copy vào bộ nhớ tạm
+            navigator.clipboard.writeText(finalKey).then(() => {
+                alert("Đã tạo và copy Key thành công: " + finalKey);
+            });
+        }
+    </script>
+</body>
+</html>
