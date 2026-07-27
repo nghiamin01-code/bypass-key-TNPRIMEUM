@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TNPRIMEUM - Key System Generator</title>
+    <title>TNPRIMEUM - Key System Link4M</title>
     <style>
         * {
             box-sizing: border-box;
@@ -34,7 +34,7 @@
         }
 
         .container {
-            background: rgba(25, 15, 30, 0.82);
+            background: rgba(25, 15, 30, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             padding: 35px 30px;
@@ -81,6 +81,14 @@
             margin-bottom: 20px;
         }
 
+        #stepBypass {
+            display: block;
+        }
+
+        #stepGetKey {
+            display: none;
+        }
+
         .key-box-wrapper {
             background: rgba(15, 10, 20, 0.95);
             border: 1px solid #a855f7;
@@ -102,7 +110,6 @@
             width: 70%;
             outline: none;
             letter-spacing: 0.8px;
-            text-overflow: ellipsis;
         }
 
         .btn-action {
@@ -123,10 +130,6 @@
             transform: scale(1.05);
         }
 
-        .btn-action:active {
-            transform: scale(0.95);
-        }
-
         .btn-full {
             width: 100%;
             padding: 12px;
@@ -137,9 +140,11 @@
             border: none;
             background: linear-gradient(135deg, #ec4899, #f472b6);
             color: white;
-            margin-top: 15px;
+            margin-top: 10px;
             box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
             transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .btn-full:hover {
@@ -171,60 +176,106 @@
         </div>
 
         <h1>TNPRIMEUM KEY SYSTEM</h1>
-        <p>Mỗi lần truy cập chỉ cấp duy nhất 1 Key VIP</p>
+        <p>Hệ thống tự động vượt link Link4M nhận Key</p>
 
-        <div class="key-box-wrapper">
-            <input type="text" id="keyOutput" readonly>
-            <button class="btn-action" onclick="copyKey()">COPY</button>
+        <!-- BƯỚC 1: BẮT BUỘC VƯỢT LINK -->
+        <div id="stepBypass">
+            <p style="color: #fbcfe8; font-size: 12px; margin-bottom: 15px;">Hoàn thành vượt link Link4M để mở khóa mã Key VIP.</p>
+            <a href="#" class="btn-full" id="bypassBtn">⏳ Đang tạo link Link4M...</a>
         </div>
 
-        <div id="status" class="status-msg"></div>
+        <!-- BƯỚC 2: HIỂN THỊ KEY KHI ĐÃ VƯỢT THÀNH CÔNG -->
+        <div id="stepGetKey">
+            <div class="key-box-wrapper">
+                <input type="text" id="keyOutput" readonly>
+                <button class="btn-action" onclick="copyKey()">COPY</button>
+            </div>
 
-        <button class="btn-full" onclick="copyKey()">📋 Copy Key Ngay</button>
+            <div id="status" class="status-msg"></div>
+
+            <button class="btn-full" onclick="copyKey()">📋 Copy Key Vào Game</button>
+            
+            <div style="margin-top: 12px;">
+                <a href="index.html" style="font-size: 11px; color: #f472b6; text-decoration: none;">🔄 Lấy Key Mới (Vượt Link Lại)</a>
+            </div>
+        </div>
 
         <div class="footer-note">
-            Key của bạn đã được cố định cho phiên truy cập này!
+            Mỗi lần vượt link chỉ cấp duy nhất 1 Key!
         </div>
     </div>
 
     <script>
-        // Hàm khởi tạo hoặc lấy key cố định theo phiên truy cập
-        function initSessionKey() {
-            let sessionKey = localStorage.getItem("tnprime_session_key");
-            
-            // Nếu chưa có key trong phiên này thì tạo mới 1 lần duy nhất
-            if (!sessionKey) {
+        // ================= CẤU HÌNH LINK4M CỦA MÀY =================
+        const LINK4M_API_TOKEN = "6a30fd929d0a142a0147f18e"; 
+        // ============================================================
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const isSuccess = urlParams.get('success');
+
+        // Hàm tự động gọi API Link4M
+        async function createLink4mAuto() {
+            const currentBaseUrl = window.location.href.split('?')[0];
+            const destinationUrl = encodeURIComponent(currentBaseUrl + "?success=true");
+            const apiUrl = `https://link4m.co/api-shorten?api=${LINK4M_API_TOKEN}&url=${destinationUrl}`;
+
+            const btn = document.getElementById("bypassBtn");
+
+            try {
+                let response = await fetch(apiUrl);
+                let data = await response.json();
+
+                if (data && data.shortenedUrl) {
+                    btn.href = data.shortenedUrl;
+                    btn.innerText = "🔗 Vượt Link Link4M Nhận Key";
+                } else if (data && data.url) {
+                    btn.href = data.url;
+                    btn.innerText = "🔗 Vượt Link Link4M Nhận Key";
+                } else {
+                    btn.href = `https://link4m.co/st?api=${LINK4M_API_TOKEN}&url=${destinationUrl}`;
+                    btn.innerText = "🔗 Vượt Link Link4M Nhận Key";
+                }
+            } catch (err) {
+                btn.href = `https://link4m.co/st?api=${LINK4M_API_TOKEN}&url=${destinationUrl}`;
+                btn.innerText = "🔗 Vượt Link Link4M Nhận Key";
+            }
+        }
+
+        // Kiểm tra trạng thái vượt link
+        if (isSuccess === 'true') {
+            document.getElementById('stepBypass').style.display = 'none';
+            document.getElementById('stepGetKey').style.display = 'block';
+
+            let savedKey = localStorage.getItem("tnprime_unlocked_key");
+            if (!savedKey) {
                 const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
                 let randomPart = "";
                 for (let i = 0; i < 10; i++) {
                     randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
                 }
-                sessionKey = "TNPRIMEUM-" + randomPart;
-                localStorage.setItem("tnprime_session_key", sessionKey);
+                savedKey = "TNPRIMEUM-" + randomPart;
+                localStorage.setItem("tnprime_unlocked_key", savedKey);
             }
-
-            document.getElementById("keyOutput").value = sessionKey;
+            document.getElementById("keyOutput").value = savedKey;
+        } else {
+            localStorage.removeItem("tnprime_unlocked_key");
+            createLink4mAuto();
         }
 
-        // Hàm copy key vào bộ nhớ tạm
+        // Hàm copy key
         function copyKey() {
             var copyText = document.getElementById("keyOutput");
             copyText.select();
-            copyText.setSelectionRange(0, 99999); // Hỗ trợ mobile
+            copyText.setSelectionRange(0, 99999);
             navigator.clipboard.writeText(copyText.value);
 
             var status = document.getElementById("status");
-            status.innerHTML = "✅ Đã copy key vào bộ nhớ tạm!";
+            status.innerHTML = "✅ Đã copy key thành công!";
             
             setTimeout(function() {
                 status.innerHTML = "";
             }, 3000);
         }
-
-        // Chạy ngay khi load trang
-        window.onload = function() {
-            initSessionKey();
-        };
     </script>
 
 </body>
