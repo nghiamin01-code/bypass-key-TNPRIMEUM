@@ -51,7 +51,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Style cho logo thương hiệu */
         .brand-logo-wrapper {
             display: flex;
             justify-content: center;
@@ -128,36 +127,24 @@
             transform: scale(0.95);
         }
 
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .btn-group button {
-            flex: 1;
-            padding: 10px;
+        .btn-full {
+            width: 100%;
+            padding: 12px;
             border-radius: 10px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            border: 1px solid #a855f7;
+            border: none;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
             transition: 0.3s;
         }
 
-        .btn-gen {
-            background: rgba(55, 25, 65, 0.8);
-            color: #fbcfe8;
-        }
-
-        .btn-gen:hover {
-            background: rgba(85, 35, 95, 0.9);
-        }
-
-        .btn-copy-all {
-            background: linear-gradient(135deg, #ec4899, #f472b6);
-            color: white;
-            border: none !important;
+        .btn-full:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
         }
 
         .status-msg {
@@ -183,8 +170,8 @@
             <img src="https://i.postimg.cc/NGpjWXJC/Gemini-Generated-Image-ossw0hossw0hossw.png" alt="TNPRIMEUM Logo" class="brand-logo">
         </div>
 
-        <h1>TNPRIMEUM KEY GENERATOR</h1>
-        <p>Hệ thống tự động khởi tạo mã kích hoạt VIP</p>
+        <h1>TNPRIMEUM KEY SYSTEM</h1>
+        <p>Mỗi lần truy cập chỉ cấp duy nhất 1 Key VIP</p>
 
         <div class="key-box-wrapper">
             <input type="text" id="keyOutput" readonly>
@@ -193,26 +180,30 @@
 
         <div id="status" class="status-msg"></div>
 
-        <div class="btn-group">
-            <button class="btn-gen" onclick="generateNewKey()">🔄 Tạo Key Mới</button>
-            <button class="btn-action btn-copy-all" onclick="copyKey()">📋 Copy Nhanh</button>
-        </div>
+        <button class="btn-full" onclick="copyKey()">📋 Copy Key Ngay</button>
 
         <div class="footer-note">
-            Mã tự động sinh ra an toàn, dùng dán vào Menu game!
+            Key của bạn đã được cố định cho phiên truy cập này!
         </div>
     </div>
 
     <script>
-        // Hàm tự tạo key ngẫu nhiên chuẩn tiền tố TNPRIMEUM-
-        function generateNewKey() {
-            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-            let randomPart = "";
-            for (let i = 0; i < 10; i++) {
-                randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+        // Hàm khởi tạo hoặc lấy key cố định theo phiên truy cập
+        function initSessionKey() {
+            let sessionKey = localStorage.getItem("tnprime_session_key");
+            
+            // Nếu chưa có key trong phiên này thì tạo mới 1 lần duy nhất
+            if (!sessionKey) {
+                const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+                let randomPart = "";
+                for (let i = 0; i < 10; i++) {
+                    randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                sessionKey = "TNPRIMEUM-" + randomPart;
+                localStorage.setItem("tnprime_session_key", sessionKey);
             }
-            const fullKey = "TNPRIMEUM-" + randomPart;
-            document.getElementById("keyOutput").value = fullKey;
+
+            document.getElementById("keyOutput").value = sessionKey;
         }
 
         // Hàm copy key vào bộ nhớ tạm
@@ -223,16 +214,16 @@
             navigator.clipboard.writeText(copyText.value);
 
             var status = document.getElementById("status");
-            status.innerHTML = "✅ Đã copy key thành công!";
+            status.innerHTML = "✅ Đã copy key vào bộ nhớ tạm!";
             
             setTimeout(function() {
                 status.innerHTML = "";
             }, 3000);
         }
 
-        // Tự động tạo key ngay khi vừa load trang
+        // Chạy ngay khi load trang
         window.onload = function() {
-            generateNewKey();
+            initSessionKey();
         };
     </script>
 
